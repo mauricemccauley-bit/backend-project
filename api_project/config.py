@@ -1,12 +1,12 @@
 import os
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 
-load_dotenv()
+# load_dotenv()
 
 
 class Config:
     SECRET_KEY = os.getenv("JWT_SECRET")
-
+    ACCESS_TOKEN_LIFETIME_MINUTES = int(os.getenv("ACCESS_TOKEN_LIFETIME_MINUTES", "15"))
 
 class DevelopmentConfig(Config):
     DEBUG = True
