@@ -1,1 +1,53 @@
-Single-database configuration for Flask.
+# Backend Project
+
+This project is a Flask backend application built with Python. It includes user authentication event management and database support.
+
+## Setup
+
+Clone the project and open the folder in your terminal.
+
+Create a virtual environment and activate it.
+
+Install the required packages using `pip install -r requirements.txt`.
+
+## Environment Variables
+
+Create a `.env` file using `.env.example` as a guide.
+
+Add your database settings and JWT secret.
+
+## Running the App
+
+Start the Flask application using the following command.
+
+```bash
+flask --app "api_project:create_app()" run
+```
+
+## Running with Docker
+
+Start the Docker containers.
+
+```bash
+docker compose up --build -d
+```
+
+Run the database migrations.
+
+```bash
+docker compose exec web flask db upgrade
+```
+
+Check that the API is running at `http://localhost:8000/health`.
+
+Register a user and log in to receive an access token.
+
+Use that token to create an event.
+
+## Data Persistence
+
+Stop the containers using `docker compose down`.
+
+Start them again using `docker compose up -d`.
+
+Check your events to make sure the data is still there.
